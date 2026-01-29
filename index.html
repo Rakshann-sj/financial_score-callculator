@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Financial Fitness Score Calculator - Help college students understand and improve their financial discipline with personalized scores and actionable insights.">
+    <title>Financial Fitness Score Calculator | Student Money Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <main class="container">
+        <header class="header">
+            <div class="logo-badge">💰</div>
+            <h1 class="title">Financial Fitness Calculator</h1>
+            <p class="subtitle">Discover your money health score & level up your financial game! 🎯</p>
+        </header>
+
+        <div class="app-grid">
+            <!-- Left Panel: Inputs -->
+            <section class="card input-panel">
+                <h2 class="section-title">
+                    <span class="emoji">📊</span>
+                    Your Financial Details
+                </h2>
+
+                <div class="input-group">
+                    <label for="income" class="input-label">
+                        <span class="label-icon">💵</span>
+                        Monthly Income/Allowance
+                    </label>
+                    <div class="input-wrapper">
+                        <span class="currency">₹</span>
+                        <input type="number" id="income" class="input-field" placeholder="10000" min="0" step="100">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="fixed-expenses" class="input-label">
+                        <span class="label-icon">🏠</span>
+                        Fixed Expenses (Rent, Food, Bills)
+                    </label>
+                    <div class="input-wrapper">
+                        <span class="currency">₹</span>
+                        <input type="number" id="fixed-expenses" class="input-field" placeholder="5000" min="0"
+                            step="100">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="variable-expenses" class="input-label">
+                        <span class="label-icon">🛍️</span>
+                        Variable Expenses (Fun, Shopping, etc.)
+                    </label>
+                    <div class="input-wrapper">
+                        <span class="currency">₹</span>
+                        <input type="number" id="variable-expenses" class="input-field" placeholder="2000" min="0"
+                            step="100">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="savings" class="input-label">
+                        <span class="label-icon">🐷</span>
+                        Savings Percentage
+                        <span class="value-display" id="savings-display">10%</span>
+                    </label>
+                    <input type="range" id="savings" class="slider" min="0" max="50" value="10" step="1">
+                    <div class="slider-labels">
+                        <span>0%</span>
+                        <span>50%</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="debt" class="input-label">
+                        <span class="label-icon">💳</span>
+                        Monthly Debt/Fees
+                    </label>
+                    <div class="input-wrapper">
+                        <span class="currency">₹</span>
+                        <input type="number" id="debt" class="input-field" placeholder="1000" min="0" step="100">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="spending-habits" class="input-label">
+                        <span class="label-icon">💸</span>
+                        Spending Habits
+                        <span class="value-display" id="habits-display">Moderate</span>
+                    </label>
+                    <input type="range" id="spending-habits" class="slider habits-slider" min="1" max="5" value="3"
+                        step="1">
+                    <div class="slider-labels">
+                        <span>😇 Low</span>
+                        <span>😅 High</span>
+                    </div>
+                </div>
+
+                <button id="calculate-btn" class="calculate-btn">
+                    <span class="btn-icon">🚀</span>
+                    Calculate My Score
+                </button>
+            </section>
+
+            <!-- Right Panel: Results -->
+            <section class="card results-panel">
+                <div id="results-initial" class="initial-state">
+                    <div class="empty-state-icon">📈</div>
+                    <h3>Ready to discover your financial fitness?</h3>
+                    <p>Fill in your details and hit calculate to see your personalized score and get expert tips! 💡</p>
+                </div>
+
+                <div id="results-content" class="results-content hidden">
+                    <h2 class="section-title">
+                        <span class="emoji">✨</span>
+                        Your Financial Score
+                    </h2>
+
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <svg class="score-ring" viewBox="0 0 200 200">
+                                <circle class="score-ring-background" cx="100" cy="100" r="85" />
+                                <circle class="score-ring-progress" cx="100" cy="100" r="85" id="score-progress-ring" />
+                            </svg>
+                            <div class="score-value">
+                                <span id="score-number">0</span>
+                                <span class="score-max">/100</span>
+                            </div>
+                        </div>
+                        <div class="badge-container">
+                            <div id="badge" class="badge">Elite</div>
+                            <div id="badge-message" class="badge-message">Outstanding financial management! 🎉</div>
+                        </div>
+                    </div>
+
+                    <div class="insights-section">
+                        <h3 class="insights-title">
+                            <span class="emoji">💡</span>
+                            Personalized Insights
+                        </h3>
+                        <div id="suggestions" class="suggestions-list">
+                            <!-- Suggestions will be inserted here -->
+                        </div>
+                    </div>
+
+                    <div class="breakdown-section">
+                        <h3 class="insights-title">
+                            <span class="emoji">📋</span>
+                            Score Breakdown
+                        </h3>
+                        <div class="breakdown-grid">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Expense Ratio</span>
+                                <span class="breakdown-value" id="expense-ratio">0%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Savings Rate</span>
+                                <span class="breakdown-value" id="savings-rate">0%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Debt Burden</span>
+                                <span class="breakdown-value" id="debt-burden">Low</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Spending Control</span>
+                                <span class="breakdown-value" id="spending-control">Good</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="financial-plan-section">
+                        <h3 class="insights-title">
+                            <span class="emoji">📅</span>
+                            Your Personalized Financial Plan
+                        </h3>
+                        <p class="plan-intro" id="plan-intro">Follow this roadmap to improve your financial fitness!</p>
+
+                        <div class="timeline-container" id="financial-timeline">
+                            <!-- Timeline items will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- What If Simulator -->
+        <section class="card simulator-panel" id="simulator-panel">
+            <div class="simulator-header">
+                <h2 class="section-title">
+                    <span class="emoji">🔮</span>
+                    What If? Scenario Simulator
+                </h2>
+                <p class="simulator-subtitle">Adjust the sliders to see how changes affect your score!</p>
+            </div>
+
+            <div class="simulator-grid">
+                <div class="simulator-control">
+                    <label for="sim-income" class="simulator-label">
+                        Income Change
+                        <span class="sim-value" id="sim-income-value">+0%</span>
+                    </label>
+                    <input type="range" id="sim-income" class="slider sim-slider" min="-50" max="100" value="0"
+                        step="5">
+                    <div class="slider-labels">
+                        <span>-50%</span>
+                        <span>+100%</span>
+                    </div>
+                </div>
+
+                <div class="simulator-control">
+                    <label for="sim-expenses" class="simulator-label">
+                        Expense Change
+                        <span class="sim-value" id="sim-expenses-value">+0%</span>
+                    </label>
+                    <input type="range" id="sim-expenses" class="slider sim-slider" min="-50" max="100" value="0"
+                        step="5">
+                    <div class="slider-labels">
+                        <span>-50%</span>
+                        <span>+100%</span>
+                    </div>
+                </div>
+
+                <div class="simulator-control">
+                    <label for="sim-savings" class="simulator-label">
+                        Savings Change
+                        <span class="sim-value" id="sim-savings-value">+0%</span>
+                    </label>
+                    <input type="range" id="sim-savings" class="slider sim-slider" min="-100" max="100" value="0"
+                        step="5">
+                    <div class="slider-labels">
+                        <span>-100%</span>
+                        <span>+100%</span>
+                    </div>
+                </div>
+
+                <div class="simulator-result">
+                    <div class="sim-score-label">Projected Score</div>
+                    <div class="sim-score" id="sim-score">--</div>
+                    <div class="sim-change" id="sim-change">No change</div>
+                </div>
+            </div>
+
+            <button id="apply-simulation" class="apply-btn">
+                <span>✅</span>
+                Apply This Scenario
+            </button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Made with 💚 for students who want to master their money</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
